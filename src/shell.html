@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>APEX RUSH · 极峰竞速</title>
+<style>/* STYLE */</style>
+</head>
+<body data-mode="menu">
+<svg class="defs" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="flag" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M3 2h2v1h17v13H5v6H3z M5 4v3.5h4V4zm4 3.5V11h4V7.5zm4-3.5v3.5h4V4zm4 3.5V11h4V7.5zM5 11v3.5h4V11zm8 0v3.5h4V11z"/></symbol>
+  <symbol id="speaker" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 9h4l6-5v16l-6-5H2z"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/></symbol>
+  <symbol id="silent" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 9h4l6-5v16l-6-5H2z"/><path d="m16 9 6 6m0-6-6 6"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+  <symbol id="contract" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></symbol>
+  <symbol id="keys" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="2"/><path stroke-width="1.8" d="M5 9h.2M8.4 9h.2m3.3 0h.2m3.3 0h.2M19 9h.2M5 12.2h.2m3.2 0h.2m3.3 0h.2m3.3 0h.2m3.2 0h.2M8 15.6h8"/></symbol>
+  <symbol id="next" viewBox="0 0 27 22"><path fill="currentColor" d="M0 0h8l7 11-7 11H0l7-11zm12 0h8l7 11-7 11h-8l7-11z"/></symbol>
+  <symbol id="watch" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v3M18 7l2-2m-8 9 3-4"/></symbol>
+  <symbol id="paint" viewBox="0 0 24 24"><path d="M4 9h14V4H4zM18 6.5h3V13H11v3"/><rect x="10" y="16" width="2" height="6"/></symbol>
+  <symbol id="cam" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4" stroke-linecap="butt"/></symbol>
+</svg>
+
+<div id="tools">
+  <button class="icon" id="camera" aria-label="切换视角" title="切换视角 (C)"><svg><use href="#cam"/></svg></button>
+  <button class="icon" id="volume" aria-label="关闭音效" title="关闭音效 (M)"><svg><use href="#speaker"/></svg></button>
+  <button class="icon" id="full" aria-label="全屏" title="全屏 (F)"><svg><use href="#expand"/></svg></button>
+  <button class="icon" id="stop" aria-label="暂停" title="暂停 (Esc)"><svg><use href="#pause"/></svg></button>
+</div>
+
+<main id="menu">
+  <div class="brand"><i></i>极峰竞速</div>
+  <section id="hero">
+    <h1 aria-label="APEX RUSH">
+      <svg viewBox="0 0 468 194" role="img" aria-label="APEX RUSH">
+        <defs><linearGradient id="gold" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#ffdf39"/><stop offset="1" stop-color="#ffad03"/></linearGradient></defs>
+        <g transform="translate(66 2) skewX(-17)" fill="white" fill-rule="evenodd">
+          <path d="M-7 89 22 0h49l28 89H66l-4-15H29l-4 15zM35 53h22L48 20h-4z"/>
+          <path d="M102 89V0h81l12 12v41l-14 14h-48v22zm31-67v23h28l4-4V26l-4-4z"/>
+          <path d="M201 0h88l-7 22h-50v11h47l-6 21h-41v12h52l-7 23h-76z"/>
+          <path d="M291 0h38l15 24 19-24h37l-40 45 33 44h-38l-16-24-20 24h-37l41-46z"/>
+        </g>
+        <g transform="translate(62 99) skewX(-17)" fill="url(#gold)" fill-rule="evenodd">
+          <path d="M0 90V0h79l13 12v33L79 58l17 32H62L48 62H31v28zm31-68v19h27l4-4V26l-4-4z"/>
+          <path d="M99 0h31v63l4 4h22l4-4V0h31v75l-15 15h-62L99 76z"/>
+          <path d="M202 12 214 0h80l-7 22h-51l-3 3v8l45 3 12 11v30l-14 13h-82l7-23h55l3-3v-8l-45-3-12-11z"/>
+          <path d="M299 0h31v33h31V0h31v90h-31V57h-31v33h-31z"/>
+        </g>
+        <path fill="#fff" d="M8 51h41l-5 9H8l24-4zM0 71h38l-6 11H7l15-6z"/>
+      </svg>
+    </h1>
+    <div class="course"><svg><use href="#flag"/></svg>日落湾环线<span></span><b>3.25 KM</b><em>×</em>3 圈</div>
+    <div class="actions">
+      <button class="primary" id="play"><strong>开始比赛</strong><svg><use href="#next"/></svg></button>
+      <button class="secondary" id="guide"><svg><use href="#keys"/></svg>操作指南</button>
+    </div>
+  </section>
+  <div id="record"><svg><use href="#watch"/></svg>最佳圈速<b id="best">--:--.---</b></div>
+  <div id="paints" role="group" aria-label="选择车漆"><svg><use href="#paint"/></svg></div>
+</main>
+
+<section id="hud">
+  <div class="rank"><small>名次</small><div><b id="place">6</b><span> / 6</span></div></div>
+  <div class="lap"><small>圈数</small><div><b id="lap">1</b><span> / 3</span></div></div>
+  <div class="timing"><div>用时 <b id="elapsed"></b></div><div>最佳 <b id="pb"></b></div></div>
+  <canvas id="map" width="400" height="400"></canvas>
+  <div id="dash">
+    <div class="speed"><b id="speed">0</b><div><span id="gear">1</span>KM/H</div></div>
+    <div class="meter"><i id="rpm"></i></div>
+    <div class="nitro"><svg viewBox="0 0 20 24"><path d="M10 0h9l-8 10h7L3 24l4-11H1z" fill="currentColor"/></svg><div><i id="nitro"></i></div></div>
+  </div>
+  <div id="callout"></div>
+  <div id="hint"><kbd>W</kbd> 加速　<kbd>A</kbd><kbd>D</kbd> 转向　<kbd>空格</kbd> 手刹　<kbd>Shift</kbd> 氮气</div>
+  <div id="touch">
+    <div><button data-key="left">◀</button><button data-key="right">▶</button></div>
+    <div><button data-key="drift">手刹</button><button data-key="boost">氮气</button><button data-key="brake">刹车</button><button data-key="gas">油门</button></div>
+  </div>
+</section>
+<div id="shade"></div>
+<section class="modal" id="help" role="dialog" aria-label="操作指南">
+  <button class="close" id="close" aria-label="关闭">×</button>
+  <h2>操作指南</h2>
+  <div class="bindings">
+    <div><span>加速</span><kbd>W</kbd> 或 <kbd>↑</kbd></div>
+    <div><span>刹车 / 倒车</span><kbd>S</kbd> 或 <kbd>↓</kbd></div>
+    <div><span>左右转向</span><kbd>A</kbd><kbd>D</kbd> 或 <kbd>←</kbd><kbd>→</kbd></div>
+    <div><span>手刹漂移</span><kbd>空格</kbd></div>
+    <div><span>氮气加速</span><kbd>Shift</kbd></div>
+    <div><span>切换视角</span><kbd>C</kbd></div>
+    <div><span>回到赛道</span><kbd>R</kbd></div>
+    <div><span>暂停比赛</span><kbd>Esc</kbd></div>
+  </div>
+  <p>与 5 名对手竞速，率先跑完 3 圈获胜。高速过弯时配合转向轻点手刹，漂移可更快补充氮气。</p>
+  <button class="primary" id="ready"><strong>开始比赛</strong><svg><use href="#next"/></svg></button>
+</section>
+<section class="modal" id="paused" role="dialog" aria-label="比赛暂停">
+  <h2>比赛暂停</h2>
+  <button class="primary" id="resume"><strong>继续比赛</strong><svg><use href="#next"/></svg></button>
+  <button class="secondary" id="again">重新开始</button>
+  <button class="secondary" id="return">返回主菜单</button>
+</section>
+<section class="modal" id="finished" role="dialog" aria-label="比赛成绩">
+  <h2 id="result"></h2>
+  <p id="total"></p>
+  <div id="splits"></div>
+  <button class="primary" id="replay"><strong>再来一场</strong><svg><use href="#next"/></svg></button>
+  <button class="secondary" id="home">返回主菜单</button>
+</section>
+<div id="loading"><i></i><span>正在驶入日落湾</span></div>
+<script>/* SCRIPT */</script>
+<!-- THREE_LICENSE -->
+</body>
+</html>

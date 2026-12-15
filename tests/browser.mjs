@@ -1,0 +1,71 @@
+import assert from 'node:assert/strict'
+import {chromium} from 'playwright-core'
+
+const browser=await chromium.launch({channel:'msedge',args:['--enable-gpu']})
+try {
+  const page=await browser.newPage({viewport:{width:1600,height:900},offline:true})
+  const errors=[]
+  page.on('pageerror',err=>errors.push(err.message))
+  page.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text())})
+  const mode=()=>page.getAttribute('body','data-mode')
+  const text=id=>page.locator('#'+id).innerText()
+  const press=key=>page.keyboard.press(key)
+  await page.goto(new URL('../index.html',import.meta.url).href)
+  await page.waitForSelector('#loading',{state:'detached'})
+  await page.click('#guide')
+  assert.equal(await mode(),'help')
+  await press('Escape')
+  await page.locator('#paints button').nth(2).click()
+  await page.click('#volume')
+  await page.reload()
+  await page.waitForSelector('#loading',{state:'detached'})
+  assert.equal(await page.locator('#paints button').nth(2).getAttribute('aria-pressed'),'true')
+  assert.match(await page.getAttribute('#volume','title'),/开启/)
+  await press('m')
+  await press('Enter')
+  assert.equal(await mode(),'race')
+  await page.keyboard.down('w')
+  await page.waitForFunction(()=>Number(document.getElementById('speed').textContent)>50)
+  await page.keyboard.down('Shift')
+  await page.waitForTimeout(1000)
+  assert.ok(Number(await text('speed'))>105)
+  await page.keyboard.up('Shift')
+  await page.keyboard.down('a')
+  await page.keyboard.down('Space')
+  await page.waitForTimeout(450)
+  await page.keyboard.up('Space')
+  await page.keyboard.up('a')
+  await press('c')
+  const fps=await page.evaluate(()=>new Promise(resolve=>{
+    const start=performance.now()
+    let frames=0
+    function sample(now){
+      frames++
+      if(now-start>5000)resolve(frames*1000/(now-start))
+      else requestAnimationFrame(sample)
+    }
+    requestAnimationFrame(sample)
+  }))
+  console.log('Edge 1600 × 900, average animation frames/s',fps.toFixed(1))
+  await page.keyboard.up('w')
+  await press('r')
+  await page.getByText('已回到赛道').waitFor({timeout:2000})
+  await press('Escape')
+  assert.equal(await mode(),'pause')
+  const t=await text('elapsed')
+  await page.waitForTimeout(400)
+  assert.equal(await text('elapsed'),t)
+  await page.click('#resume')
+  await page.click('#stop')
+  await page.click('#again')
+  assert.equal(await mode(),'race')
+  await page.waitForFunction(()=>document.getElementById('elapsed').textContent==='00:00.000')
+  await press('Escape')
+  await page.click('#return')
+  assert.equal(await mode(),'menu')
+  assert.deepEqual(errors,[])
+  console.log('Offline browser checks passed')
+} finally {
+  await browser.close()
+}
+
